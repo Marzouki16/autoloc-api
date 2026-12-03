@@ -1,0 +1,26 @@
+<main>
+  <h1>AutoLoc - Véhicules</h1>
+  @if (erreur) {
+    <p class="erreur">{{ erreur }}</p>
+  }
+  <table>
+    <thead>
+      <tr>
+        <th>Immatriculation</th><th>Marque</th><th>Modèle</th>
+        <th>Catégorie</th><th>Tarif / jour (DT)</th><th>Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (v of vehicules; track v.idVehicule) {
+        <tr>
+          <td>{{ v.immatriculation }}</td>
+          <td>{{ v.marque }}</td>
+          <td>{{ v.modele }}</td>
+          <td>{{ v.categorie }}</td>
+          <td>{{ v.tarifJournalier }}</td>
+          <td>{{ v.statut }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</main>

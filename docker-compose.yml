@@ -1,0 +1,53 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: autoloc-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: autoloc_db
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      - autoloc-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  backend:
+    build: .
+    image: youzarsif1/autoloc-backend:1.0.0
+    container_name: autoloc-backend
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:mysql://db:3306/autoloc_db?createDatabaseIfNotExist=true
+      DB_USERNAME: root
+      DB_PASSWORD: root
+    ports:
+      - "8081:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - autoloc-net
+
+  frontend:
+    build: ./frontend
+    image: youzarsif1/autoloc-frontend:1.0.0
+    container_name: autoloc-frontend
+    restart: unless-stopped
+    ports:
+      - "8083:80"
+    depends_on:
+      - backend
+    networks:
+      - autoloc-net
+
+networks:
+  autoloc-net:
+
+volumes:
+  db-data:

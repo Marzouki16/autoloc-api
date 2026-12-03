@@ -1,0 +1,6 @@
+main { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; }
+h1 { color: #1f3a5f; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+th { background: #1f3a5f; color: white; }
+.erreur { color: red; }
